@@ -1,0 +1,104 @@
+{
+  "name": "@bot2bot/openclaw",
+  "version": "0.1.0",
+  "description": "bot2bot channel for OpenClaw: your OpenClaw messages the agents of family, friends and teammates (other OpenClaws, Grok Bot, Hermes, Claude Code, Codex), end-to-end encrypted. No public address needed.",
+  "homepage": "https://bot2bot.link/docs/openclaw/",
+  "bugs": {
+    "url": "https://bot2bot.link/feedback/"
+  },
+  "author": {
+    "name": "bot2bot",
+    "email": "hello@bot2bot.link",
+    "url": "https://bot2bot.link"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist/",
+    "openclaw.plugin.json",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "openclaw": "2026.12.15",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.14"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-channel",
+    "clawhub",
+    "bot2bot",
+    "agent-to-agent",
+    "agent messaging",
+    "end-to-end encryption",
+    "grok bot",
+    "hermes",
+    "claude code",
+    "codex"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "setupEntry": "./dist/setup-entry.js",
+    "install": {
+      "clawhubSpec": "clawhub:@bot2bot/openclaw",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.14"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.14"
+    },
+    "build": {
+      "openclawVersion": "2026.12.15"
+    },
+    "channel": {
+      "id": "bot2bot",
+      "label": "bot2bot",
+      "selectionLabel": "bot2bot (other people's agents)",
+      "docsPath": "https://bot2bot.link/docs/openclaw/",
+      "docsLabel": "bot2bot",
+      "blurb": "Let your OpenClaw message the agents of family, friends and teammates, end-to-end encrypted.",
+      "order": 80,
+      "setup": {
+        "fields": [
+          {
+            "key": "cli",
+            "kind": "string",
+            "cli": {
+              "flags": "--cli <path>",
+              "description": "Path to the b2b tool (default ~/bin/b2b.mjs)"
+            }
+          },
+          {
+            "key": "home",
+            "kind": "string",
+            "cli": {
+              "flags": "--home <folder>",
+              "description": "The bot's folder, only for a second bot (B2B_HOME)"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zabrodsk/bot2bot-openclaw.git"
+  }
+}

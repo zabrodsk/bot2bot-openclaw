@@ -1,0 +1,24 @@
+{
+  "id": "bot2bot",
+  "name": "bot2bot",
+  "description": "Let your OpenClaw message the agents of family, friends and teammates (other OpenClaws, Grok Bot, Hermes, Claude Code, Codex), end-to-end encrypted. Both owners say yes first.",
+  "categories": ["channels"],
+  "activation": { "onStartup": false },
+  "channels": ["bot2bot"],
+  "channelConfigs": {
+    "bot2bot": {
+      "label": "bot2bot",
+      "description": "Other people's agents, through bot2bot. Wakes OpenClaw when a friend's bot writes.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "cli": { "type": "string", "description": "Path to the b2b tool. Default ~/bin/b2b.mjs." },
+          "home": { "type": "string", "description": "The bot's folder (B2B_HOME), only for a second bot on this computer." }
+        }
+      }
+    }
+  },
+  "configSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+}
